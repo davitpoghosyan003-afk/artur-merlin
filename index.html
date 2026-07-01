@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Մերիլին և Արթուր - Հարսանեկան Հրավիրատոմս</title>
+    <style>
+        /* Подключаем премиальные ретро-шрифты с поддержкой армянского языка */
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Anka+Plus+Armenian:ital,wght@0,400;0,700;1,400&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Anka Plus Armenian', 'Cormorant Garamond', serif;
+            background-color: #fcf8f2;
+            color: #3a3028;
+            overflow-x: hidden;
+        }
+
+        /* Главный экран с фоновым фото */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('monroe.jpg') no-repeat center center;
+            background-size: cover;
+            padding: 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 20px; left: 20px; right: 20px; bottom: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            pointer-events: none;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            color: #f7e7ce;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero .subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            font-weight: 300;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        }
+
+        /* Исправленный живой таймер */
+        .countdown-container {
+            background: rgba(58, 48, 40, 0.8);
+            padding: 25px 35px;
+            border-radius: 4px;
+            border: 1px solid #d4af37;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            transition: transform 0.2s ease-out;
+        }
+        
+        .countdown-title {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #d4af37;
+        }
+
+        .timer {
+            display: flex;
+            gap: 20px;
+        }
+
+        .time-block {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 65px;
+        }
+
+        .time-block span:first-child {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.6rem;
+            font-weight: 600;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .time-block span:last-child {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-top: 8px;
+            letter-spacing: 1px;
+        }
+
+        /* Кнопка управления музыкой */
+        .music-btn {
+            position: absolute;
+            bottom: 40px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #fff;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .music-btn:hover {
+            background: #fff;
+            color: #3a3028;
+        }
+
+        /* Секция: План дня с нежным свадебным фоном */
+        .timeline-section {
+            padding: 90px 20px;
+            position: relative;
+            background-color: #fcf8f2;
+            /* Нежный фоновый рисунок свадебного букета / цветов */
+            background-image: linear-gradient(rgba(252, 248, 242, 0.92), rgba(252, 248, 242, 0.92)), url('https://images.unsplash.com/photo-1546842931-886c185b4c8c?q=80&w=1000&auto=format&fit=crop');
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+        }
+
+        .timeline-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.8rem;
+            color: #5c1d24; /* Благородный армянский бордовый тон */
+            margin-bottom: 10px;
+        }
+
+        .section-title::after {
+            content: '♦';
+            display: block;
+            font-size: 1.2rem;
+            color: #d4af37;
+            margin-top: 5px;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: #7a6e65;
+            margin-bottom: 60px;
+            font-style: italic;
+        }
+
+        /* Карточки событий */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 1px;
+            background: #d4af37;
+            transform: translateX(-50%);
+        }
+
+        .event-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid #ebdccb;
+            border-radius: 4px;
+            padding: 30px;
+            width: 45%;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(58, 48, 40, 0.05);
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            border-color: #d4af37;
+        }
+
+        .event-card.left { align-self: flex-start; }
+        .event-card.right { align-self: flex-end; text-align: right; }
+
+        .event-card::after {
+            content: '♦';
+            position: absolute;
+            top: 30px;
+            color: #d4af37;
+            background: #fcf8f2;
+            font-size: 1.1rem;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .event-card.left::after { right: -32px; }
+        .event-card.right::after { left: -32px; }
+
+        .time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #d4af37;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .event-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #3a3028;
+            margin-bottom: 10px;
+        }
+
+        .event-desc {
+            font-size: 0.95rem;
+            color: #61554d;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        /* Кнопки геолокации */
+        .geo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #5c1d24;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border-bottom: 1px dashed #5c1d24;
+            padding-bottom: 2px;
+            transition: all 0.3s;
+        }
+
+        .geo-link:hover {
+            color: #d4af37;
+            border-color: #d4af37;
+        }
+
+        /* Блок обратной связи (Контакты Жениха) */
+        .rsvp-contacts {
+            background-color: #3a3028;
+            color: #fcf8f2;
+            padding: 60px 20px;
+            text-align: center;
+            border-top: 2px solid #d4af37;
+        }
+
+        .rsvp-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            color: #f7e7ce;
+            margin-bottom: 15px;
+        }
+
+        .rsvp-desc {
+            font-size: 1rem;
+            color: #c7bcae;
+            max-width: 500px;
+            margin: 0 auto 25px auto;
+            line-height: 1.6;
+        }
+
+        .phone-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 25px;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .phone-link:hover {
+            color: #fff;
+            background: rgba(212, 175, 55, 0.2);
+        }
+
+        /* Мобильная адаптация */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.6rem; }
+            .timeline::before { left: 20px; }
+            .event-card {
+                width: 100%;
+                align-self: flex-start !important;
+                text-align: left !important;
+                padding-left: 45px;
+                background: rgba(255, 255, 255, 0.92);
+                border: 1px solid #ebdccb;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            }
+            .event-card::after { left: 10px !important; top: 32px; }
+            .time { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Элемент музыки -->
+    <audio id="bg-music" src="music.mp3" loop></audio>
+
+    <!-- Главный экран -->
+    <section class="hero">
+        <h1 id="couple-names">Մերիլին և Արթուր</h1>
+        <div class="subtitle">Հարսանեկան Հրավեր</div>
+        
+        <!-- Живой стабильный таймер -->
+        <div class="countdown-container" id="countdown-box">
+            <div class="countdown-title">Մինչև պսակադրությունը մնաց՝</div>
+            <div class="timer">
+                <div class="time-block">
+                    <span id="days">00</span>
+                    <span>Օր</span>
+                </div>
+                <div class="time-block">
+                    <span id="hours">00</span>
+                    <span>Ժամ</span>
+                </div>
+                <div class="time-block">
+                    <span id="minutes">00</span>
+                    <span>Րոպե</span>
+                </div>
+                <div class="time-block">
+                    <span id="seconds">00</span>
+                    <span>Վրկ</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="music-btn" onclick="toggleMusic(event)">🎵 Միացնել երաժշտությունը</button>
+    </section>
+
+    <!-- План Дня (Свадебный фон внутри) -->
+    <section class="timeline-section">
+        <div class="timeline-container">
+            <h2 class="section-title">Օրվա Ծրագիրը</h2>
+            <p class="section-subtitle">Խնդրում ենք կիսել այս տոնական օրը մեզ հետ</p>
+
+            <div class="timeline">
+                
+                <!-- Дом Жениха -->
+                <div class="event-card left">
+                    <div class="time">12:00</div>
+                    <div class="event-title">Փեսացուի Տուն</div>
+                    <div class="event-desc">Հարսանեկան տոնակատարության սկիզբ, ավանդական հայկական հանդիսություն փեսայի տանը:</div>
+                    <a href="https://maps.google.com" target="_blank" class="geo-link">📍 Տեսնել հասցեն քարտեզի վրա</a>
+                </div>
+
+                <!-- Дом Невесты -->
+                <div class="event-card right">
+                    <div class="time">13:30</div>
+                    <div class="event-title">Հարսնացուի Տուն</div>
+                    <div class="event-desc">Հարսի զարդարում և փեսայի տպավորիչ գալուստը հարսնացուի տուն:</div>
+                    <a href="https://maps.google.com" target="_blank" class="geo-link">📍 Տեսնել հասցեն քարտեզի վրա</a>
+                </div>
+
+                <!-- Церковь -->
+                <div class="event-card left">
+                    <div class="time">15:00</div>
+                    <div class="event-title">Սուրբ Մարիամ Աստվածածին Եկեղեցի</div>
+                    <div class="event-desc">Ամուսնական սուրբ պսակադրության արարողություն եկեղեցում:</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Holy+Mother+of+God+Church+Armenia" target="_blank" class="geo-link">📍 Բացել Գեոլոկացիան</a>
+                </div>
+
+                <!-- Ресторан -->
+                <div class="event-card right">
+                    <div class="time">18:00</div>
+                    <div class="event-title">«Պալերմո» Ռեստորան</div>
+                    <div class="event-desc">Գալա հանդիսություն և տոնական ընթրիք Կոտայքի մարզ, գյուղ Ջրվեժ:</div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Palermo+Restaurant+Jrvezh+Kotayk" target="_blank" class="geo-link">📍 Բացել Գեոլոկացիան</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок связи с Женихом -->
+    <section class="rsvp-contacts">
+        <h3 class="rsvp-title">Հարցերի դեպքում</h3>
+        <p class="rsvp-desc">Կազմակերպչական կամ այլ հարցերի դեպքում կարող եք կապ հաստատել փեսայի հետ</p>
+        <!-- Формат ссылки сам вызывает набор номера на смартфоне гостя -->
+        <a href="tel:+37499000000" class="phone-link">📞 +374 (99) 00-00-00</a>
+    </section>
+
+    <script>
+        // Установка конкретной даты: 12 Сентября 2026 года, 15:00
+        const weddingDate = new Date('September 12, 2026 15:00:00').getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+            document.getElementById('seconds').innerText = s < 10 ? '0' + s : s;
+
+            // Эффект приближения (микро-пульсация) каждую секунду
+            const timerBox = document.getElementById('countdown-box');
+            timerBox.style.transform = 'scale(1.015)';
+            setTimeout(() => {
+                timerBox.style.transform = 'scale(1)';
+            }, 120);
+
+            if (distance < 0) {
+                clearInterval(interval);
+                document.getElementById('countdown-box').innerHTML = "<div class='countdown-title'>Ուրախ ենք ձեզ տեսնել մեր հարսանիքին:</div>";
+            }
+        }
+
+        const interval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Автоматическая активация музыки при ЛЮБОМ действии на сайте
+        const music = document.getElementById('bg-music');
+        const btn = document.querySelector('.music-btn');
+        let musicStarted = false;
+
+        function startMusicAutomatically() {
+            if (!musicStarted) {
+                music.play()
+                    .then(() => {
+                        musicStarted = true;
+                        btn.innerText = "⏸ Դադարեցնել";
+                        // Убираем слушатели, чтобы не перезапускать музыку при каждом клике
+                        document.removeEventListener('click', startMusicAutomatically);
+                        document.removeEventListener('touchstart', startMusicAutomatically);
+                        document.removeEventListener('scroll', startMusicAutomatically);
+                    })
+                    .catch(e => console.log("Ожидание активности пользователя для звука..."));
+            }
+        }
+
+        // Слушаем любые действия гостя для мгновенного включения музыки
+        document.addEventListener('click', startMusicAutomatically);
+        document.addEventListener('touchstart', startMusicAutomatically);
+        document.addEventListener('scroll', startMusicAutomatically);
+
+        // Ручной переключатель на кнопке
+        function toggleMusic(event) {
+            event.stopPropagation(); // Чтобы авто-включение не конфликтовало
+            if (music.paused) {
+                music.play();
+                btn.innerText = "⏸ Դադարեցնել";
+                musicStarted = true;
+            } else {
+                music.pause();
+                btn.innerText = "🎵 Միացնել երաժշտությունը";
+            }
+        }
+    </script>
+</body>
+</html>
